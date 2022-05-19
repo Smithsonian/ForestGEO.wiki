@@ -1,5 +1,3 @@
-# ForestGEO Data Management Improvements
-
 Emma Semenuk Scott, ForestGEO Data Intern
 
 Last updated: 04/25/22
