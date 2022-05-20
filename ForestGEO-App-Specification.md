@@ -1,6 +1,6 @@
 Emma Semenuk Scott, ForestGEO Data Intern
 
-Last updated: 04/25/22
+Last updated: 05/20/22
 
 ## Summary
 
@@ -162,7 +162,7 @@ There are two Azure cloud services that the ForestGEO App will leverage: Functio
 
 For example: suppose that a user drops in a CSV file with fresh data from their second census. At an earlier time, the function app would have queried the on-premises repository for published data from the first census and cached said data in the Serverless Cosmos DB. Data from the dropped CSV file is sent to the Function App, which has authenticated the user and has authorized the user to read and write data to their site&#39;s database on the Serverless Cosmos DB. The Function App runs a suite of validations against the second census data, either through code running directly within the Function App or by invoking stored procedures on the Serverless Cosmos DB. For instance, one validation may check to see if a tree in the second census has shrunk compared to the previous census. Validated data are stored alongside pertinent error codes within the Serverless Cosmos DB. Finally, the validated data are returned to the client app, which interprets error codes and displays inline error messages to the user.
 
-[INSERT IMAGE]
+![Picture1](https://user-images.githubusercontent.com/43100092/169612947-7573c6aa-1ec0-4b29-b2e6-8c6f5fed113a.png)
 
 Front End
 
@@ -184,36 +184,35 @@ _Note: Not all features of the new ForestGEO App user experience are included in
 ### MVR
 
 **Figure 1.1** Drop box for CSV files containing census data that is either new or revised.
-
-[INSERT IMAGE]
+![Desktop - 1](https://user-images.githubusercontent.com/43100092/169610973-abeb7f02-18c6-4b4f-a764-9f972433cabc.jpg)
 
 **Figure 1.2** CSV-uploaded census data displayed with inline error messages, for print or download.
 
-[INSERT IMAGE]
+![Desktop - 3](https://user-images.githubusercontent.com/43100092/169610999-bf7be3d1-3a7d-45ef-bdee-371a54d343a0.jpg)
 
 **Figure 1.3** Previously uploaded file list, with indication of validation status and ability to edit or delete files.
 
-[INSERT IMAGE]
+![Desktop - 4](https://user-images.githubusercontent.com/43100092/169611038-1e8c8150-ef0d-4a91-8408-50bed59970fd.jpg)
 
 ### MVR+
 
 _Note: This iteration includes a stepper bar which contextualizes the user&#39;s location in the entire census data management process._
 
-**Figure 2.1** Site-specific form configuration with column reordering, addition, and/or removal. 
-
-[INSERT IMAGE]
+**Figure 2.1** Site-specific form configuration with column reordering, addition, and/or removal.
+ 
+![Desktop - 1](https://user-images.githubusercontent.com/43100092/169611083-f7c9c063-d381-4460-9000-729198347cfb.png)
 
 **Figure 2.2** Previously entered data list, separated by form and quadrat, and options for user to upload CSV file or manually enter data.
 
-[INSERT IMAGE]
+![Desktop - 2](https://user-images.githubusercontent.com/43100092/169611111-3fa1d8c2-4eb6-4e04-9ab1-5f4fcfa38839.png)
 
 **Figure 2.3** Excel-like manual data entry with real-time, in-line error validations and double data entry option accessed via &quot;Compare Versions&quot; button
 
-[INSERT IMAGE]
+![Desktop - 3](https://user-images.githubusercontent.com/43100092/169611175-efd15a25-9791-410c-a50e-d98aae10ff34.png)
 
 **Figure 2.4** Comparing two versions of the same data, entered using double data entry method, and selecting the most correct record before merging into one file
 
-[INSERT IMAGE]
+![Desktop - 4](https://user-images.githubusercontent.com/43100092/169611243-3027ee45-565b-4127-9e58-82a21945da20.png)
 
 ## User Flow
 
@@ -256,7 +255,7 @@ Explains the functions and use cases for each data entry form used during a cens
 
 Example configuration of an Old Tree Form in CTFSWeb. Someone entering data can use specific keycodes to move from one field to the next and/or add new fields.
 
-[INSERT IMAGE]
+![Picture2](https://user-images.githubusercontent.com/43100092/169612546-07232f45-b28d-4ae8-ac1d-e889d9c7efa0.png)
 
 **Figure A.3** Column names for data entry forms
 
@@ -366,4 +365,4 @@ High level summary of requests made by ForestGEO about usage capabilities of the
 
 Simple illustration of plot set up.
 
-[INSERT IMAGE]
+![Picture3](https://user-images.githubusercontent.com/43100092/169612698-99fdf265-23e1-4709-99fb-8576707b2c9b.jpg)
