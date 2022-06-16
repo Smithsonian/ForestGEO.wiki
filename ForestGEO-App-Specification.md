@@ -1,6 +1,6 @@
 Emma Semenuk Scott, ForestGEO Data Intern
 
-Last updated: 05/20/22
+Last updated: 06/16/22
 
 ## Summary
 
@@ -119,7 +119,7 @@ _\*P0 = Essential product feature, P1 = Important, but the product can work with
 
 ### MVR (Minimum Viable Replacement)
 
-_Client-agnostic drag and drop data validation platform_
+_Client agnostic drag and drop data validation platform_
 
 | #  | Requirement  | Notes  | Priority*  |
 |---|---|---|---|
