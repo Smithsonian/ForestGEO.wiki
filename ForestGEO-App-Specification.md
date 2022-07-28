@@ -194,6 +194,10 @@ _Note: Not all features of the new ForestGEO App user experience are included in
 
 ![Desktop - 4](https://user-images.githubusercontent.com/43100092/169611038-1e8c8150-ef0d-4a91-8408-50bed59970fd.jpg)
 
+**Figure 1.4** Create, view, and download filtered, plot data reports 
+
+![Desktop - 5](https://user-images.githubusercontent.com/43100092/181602836-b78bc5ce-bcc1-4c49-ab7e-8831c38a07ab.jpg)
+
 ### MVR+
 
 _Note: This iteration includes a stepper bar which contextualizes the user&#39;s location in the entire census data management process._
