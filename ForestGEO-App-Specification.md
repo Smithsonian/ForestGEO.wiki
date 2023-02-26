@@ -1,12 +1,41 @@
-Emma Semenuk Scott, ForestGEO Data Intern
-
-Last updated: 06/16/22
-
 ## Summary
 
-ForestGEO, an initiative led by the Smithsonian Institution, studies forest diversity via 70+ research sites. Each research site conducts censuses of every tree within the plot at that location. Once forest data is collected from a census, it can take over a year to prepare that data for analysis. This delay is largely due to a patchwork of highly manual processes and legacy software that ForestGEO relies on to enter data into a digital format and validate the data. Furthermore, a handful of database managers are responsible for maintaining this legacy process because errors requiring expert support frequently arise. As a result, ForestGEO would like to make their data collection system more reliable, automated, and easy to use.
+ForestGEO, an initiative led by the Smithsonian Institution, studies forest diversity via 70+ research sites. Each research site conducts censuses of every tree within the plot at that location. Once forest data is collected from a census, it can take over a year to prepare that data for analysis. This delay is largely due to a patchwork of highly manual processes and legacy software that ForestGEO relies on to enter data into a digital format and validate the data. Furthermore, a handful of database managers are responsible for maintaining this legacy process because errors requiring expert support frequently arise. As a result, ForestGEO would like to make their data collection system more reliable, automated, and easy to use. 
 
-A data intern is working with Microsoft volunteers to increase resiliency and timeliness in ForestGEO&#39;s database processes.
+## Architecture Proposal
+
+![image](https://user-images.githubusercontent.com/22805017/221440051-1505c382-0f26-4ce7-967d-99cae92ba484.png)
+
+The ForestGEO App is a web application developed using React, an open-source, front-end JavaScript library. This web application will communicate with Azure cloud services, which will in turn communicate with the Smithsonian Digital Repository, a SQL database that is hosted on-premises.
+
+There are two main Azure cloud services that the ForestGEO App will leverage: Azure Static Web Apps and Azure SQL DB (we recommend Azure SQL Serverless). The Azure Static Web App orchestrates all backend processing. When a user enters the URL for the ForestGEO App in their browser, the Azure Static Web App will return all content necessary to render the page. The Azure Static Web App will handle authentication/authorization, computationally expensive queries such as data validations, and syncing with the digital repository and SQL DB. The Azure SQL DB will be used to store census data and to run stored procedures validating census data.
+
+For example: suppose that a user drops in a CSV file with fresh data from their second census. At an earlier time, the Azure Static Web App would have queried the on-premises repository for published data from the first census and cached said data in the SQL DB. Data from the dropped CSV file is sent to the Azure Static Web App, which has authenticated the user and has authorized the user to read and write data to their site’s database on the SQL DB. The Azure Static Web App runs a suite of validations against the second census data, either through code running directly within the Azure Static Web App or by invoking stored procedures on the SQL DB. For instance, one validation may check to see if a tree in the second census has shrunk compared to the previous census. Validated data are stored alongside pertinent error codes within the SQL DB. Finally, the validated data are returned to the client app, which interprets error codes and displays inline error messages to the user.
+
+Front End
+
+- Web Application
+- Typescript, CSS, HTML
+- React – Open-source JavaScript library
+
+Back End
+
+- Microsoft Azure Cloud Services
+- Azure Static Web Apps
+- Azure SQL
+- The Smithsonian Digital Repository: an on-premises SQL server
+
+## User Flow
+
+1. Collect data in the field via tablet (ArcGIS Pro or Fast Field Forms, etc.) OR via paper field form and double data entry
+2. Export CSV(s) of data
+3. Wrangle data to fit designated format (established by database manager and already in use)
+4. Upload file(s) to ForestGEO App
+5. Get immediate error report which both specifies the location of the error and its type
+6. If necessary, check data in the field, and make corrections to your spreadsheet(s) using your chosen data entry method
+7. Re-upload corrected spreadsheet(s)
+8. If there are no more errors, submit data for upload to ForestGEO database
+9. Rinse and repeat as new data are collected
 
 ## Customer Overview
 
@@ -150,33 +179,6 @@ _Excel-like data entry interface with real time, in-line error validations_
 | 2g  | User can generate customizable field form PDFs for print use  | This step is done once at the beginning of a census for each form.  <br>Would like to be able to fit two tables of data side by side on a single sheet to conserve paper.    | P0  |
 | 2h  | User can enter location data and specify conversion parameters in order to standardize location data  | Location data collected on different scales (utm, global, local, 20x20m, 10x10m, or 5x5m coordinates) depending on site. <br>Makes sure that there’s a location for every new tag and informs of errors.  | P1  |
 
-## Architecture Proposal
-
-_What&#39;s happening in the front end and the back end, and why._
-
-The ForestGEO App will be a web application developed using React, an open-source, front-end JavaScript library. This web application will communicate with Azure cloud services, which will in turn communicate with the Smithsonian Digital Repository, a SQL database that is hosted on-premises.
-
-Cloud services other than Azure may fit the needs of the Smithsonian. We recommend Azure in this proposal for two reasons. For one, the Smithsonian is already running on the Microsoft tech stack, affording the ForestGEO App a synergy with the software the Smithsonian already uses. For example, the Smithsonian logs into their online resources using the Microsoft identity provider, for which authentication is already built-in by Azure Function Apps. Secondly, Azure specializes in the hybrid cloud model, in which on-premises resources connect to the cloud, which is precisely the scenario the ForestGEO App must work within since data must be written to and read from the Smithsonian Digital Repository.
-
-There are two Azure cloud services that the ForestGEO App will leverage: Functions and Serverless Cosmos DB. The Function App orchestrates all backend processing. When a user enters the URL for the ForestGEO App in their browser, the function app will return all content necessary to render the page. The function app will handle authentication/authorization, computationally expensive queries such as data validations, and syncing with the digital repository and Cosmos DB.
-
-For example: suppose that a user drops in a CSV file with fresh data from their second census. At an earlier time, the function app would have queried the on-premises repository for published data from the first census and cached said data in the Serverless Cosmos DB. Data from the dropped CSV file is sent to the Function App, which has authenticated the user and has authorized the user to read and write data to their site&#39;s database on the Serverless Cosmos DB. The Function App runs a suite of validations against the second census data, either through code running directly within the Function App or by invoking stored procedures on the Serverless Cosmos DB. For instance, one validation may check to see if a tree in the second census has shrunk compared to the previous census. Validated data are stored alongside pertinent error codes within the Serverless Cosmos DB. Finally, the validated data are returned to the client app, which interprets error codes and displays inline error messages to the user.
-
-![Picture1](https://user-images.githubusercontent.com/43100092/169612947-7573c6aa-1ec0-4b29-b2e6-8c6f5fed113a.png)
-
-Front End
-
-- Web Application
-- Typescript, CSS, HTML
-- React – Open-source JavaScript library
-
-Back End
-
-- Microsoft Azure Cloud Services
-- Azure Function App
-- Azure Serverless Cosmos DB
-- The Smithsonian Digital Repository: an on-premises SQL server
-
 ## Lo-Fi UI Mockups
 
 _Note: Not all features of the new ForestGEO App user experience are included in these mockups._
@@ -213,18 +215,6 @@ _Note: This iteration includes a stepper bar which contextualizes the user&#39;s
 **Figure 2.4** Comparing two versions of the same data, entered using double data entry method, and selecting the most correct record before merging into one file
 
 ![Desktop - 4](https://user-images.githubusercontent.com/43100092/169611243-3027ee45-565b-4127-9e58-82a21945da20.png)
-
-## User Flow
-
-1. Collect data in the field via tablet (ArcGIS Pro or Fast Field Forms, etc.) OR via paper field form and double data entry
-2. Export CSV(s) of data
-3. Wrangle data to fit designated format (established by database manager and already in use)
-4. Upload file(s) to ForestGEO App
-5. Get immediate error report which both specifies the location of the error and its type
-6. If necessary, check data in the field, and make corrections to your spreadsheet(s) using your chosen data entry method
-7. Re-upload corrected spreadsheet(s)
-8. If there are no more errors, submit data for upload to ForestGEO database
-9. Rinse and repeat as new data are collected
 
 ## Solutions Previously Explored
 
