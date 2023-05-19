@@ -146,7 +146,7 @@ CTFSWeb was built by a single developer several years ago who has since left For
 
 _\*P0 = Essential product feature, P1 = Important, but the product can work without these, P2 = Nice to have_
 
-### MVR (Minimum Viable Replacement)
+### MVP (Minimum Viable Product)
 
 _Client agnostic drag and drop data validation platform_
 
@@ -164,7 +164,7 @@ _Client agnostic drag and drop data validation platform_
 | 1j  | User can create census-specific, filterable data reports for viewing/downloading  |   | P1  |
 | 1k  | User can reconfigure error report structure  | User can organize reports either by type of error or by tag.  | P2  |
 
-### MVR+
+### MVP+
 
 _Excel-like data entry interface with real time, in-line error validations_
 
@@ -183,7 +183,7 @@ _Excel-like data entry interface with real time, in-line error validations_
 
 _Note: Not all features of the new ForestGEO App user experience are included in these mockups._
 
-### MVR
+### MVP
 
 **Figure 1.1** Drop box for CSV files containing census data that is either new or revised.
 ![Desktop - 1](https://user-images.githubusercontent.com/43100092/169610973-abeb7f02-18c6-4b4f-a764-9f972433cabc.jpg)
@@ -196,7 +196,7 @@ _Note: Not all features of the new ForestGEO App user experience are included in
 
 ![Desktop - 4](https://user-images.githubusercontent.com/43100092/169611038-1e8c8150-ef0d-4a91-8408-50bed59970fd.jpg)
 
-### MVR+
+### MVP+
 
 _Note: This iteration includes a stepper bar which contextualizes the user&#39;s location in the entire census data management process._
 
